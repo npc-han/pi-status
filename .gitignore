@@ -1,0 +1,10 @@
+.env
+.env.*
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+# never commit live job records
+meta.json
+/pi-jobs/
