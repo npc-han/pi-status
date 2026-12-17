@@ -7,4 +7,7 @@ __pycache__/
 .venv/
 # never commit live job records
 meta.json
+prompt.md
+run.pid
+run-pi.sh
 /pi-jobs/
