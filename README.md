@@ -174,3 +174,30 @@ Mac 上另有一份只读 `meta.json` 的 `pi-status.sh`（在本地工具 `loca
 - API 密钥、`.env`、webhook 地址
 - 真实任务的 `pi.log`、`prompt.md`、`meta.json`
 - 业务仓库源码和截图
+
+## agy 版（`agy-run.sh` / `agy-status.sh`）
+
+同一套约定也适用于 agy（Antigravity CLI）长任务：`agy-run.sh` 启动、
+`agy-status.sh` 查看，任务目录默认 `~/workspace/agy-jobs/<id>/`
+（可用 `AGY_JOBS_DIR` 或 `--dir` 覆盖），目录结构与 meta.json 字段与 pi 版
+相同，日志文件名为 `agy.log`，启动包装为 `run-agy.sh`。
+
+```bash
+./agy-run.sh --summary "审查某项目" --repo ~/workspace/projects/demo \
+             --prompt-file /tmp/task-prompt.md
+./agy-run.sh --prompt "只回复四个字：连接成功" --foreground
+./agy-status.sh
+./agy-status.sh <id> --tail 50
+
+ln -sf ~/workspace/projects/pi-status/agy-run.sh ~/.local/bin/agy-run
+ln -sf ~/workspace/projects/pi-status/agy-status.sh ~/.local/bin/agy-status
+```
+
+与 pi 版的差别：
+
+- 非交互调用固定带 `--dangerously-skip-permissions`：不带时 `agy -p`
+  只输出开头就退出。派活前想清楚任务边界，该模式下 agy 会直接执行工具。
+- 提示词经参数传给 `agy -p`（agy 没有 pi 的 `@file` 形式），
+  启动脚本从 `prompt.md` 读入；同时固定带 `</dev/null`。
+- 默认模型 `gemini-4-neon-xhigh` + `--effort xhigh`，
+  可用 `--model` / `--effort` 覆盖。

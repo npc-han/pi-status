@@ -11,3 +11,5 @@ prompt.md
 run.pid
 run-pi.sh
 /pi-jobs/
+run-agy.sh
+/agy-jobs/
